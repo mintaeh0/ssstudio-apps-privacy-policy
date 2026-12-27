@@ -62,7 +62,7 @@
             element.textContent = appName;
           });
 
-          ["gplay", "admob", "fanal", "fcrash", "rcat"].forEach((service) => {
+          ["gplay", "admob", "fanal", "fcrash", "rcat", "meta"].forEach((service) => {
             if (params.get(service) === "true") {
               content.querySelector(`#${service}`)?.classList.remove("conditional-content");
             }
