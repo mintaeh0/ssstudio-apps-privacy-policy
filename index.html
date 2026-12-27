@@ -67,6 +67,10 @@
               content.querySelector(`#${service}`)?.classList.remove("conditional-content");
             }
           });
+          // Content is fetched after the browser's initial fragment navigation.
+          if (window.location.hash === "#delete-account") {
+            content.querySelector("#delete-account")?.focus();
+          }
         } catch (error) {
           console.error("Failed to load privacy policy:", error);
           content.innerHTML = "";
