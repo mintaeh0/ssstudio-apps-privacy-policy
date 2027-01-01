@@ -71,7 +71,9 @@
           if (!params.has("meta") && params.get("gplay") === "true") {
             content.querySelector("#meta")?.classList.remove("conditional-content");
           }
-          if (["meta", "rcat", "roas"].every(key => params.get(key) === "true")) {
+          const legacyBillingLink = params.get("gplay") === "true" &&
+            params.get("rcat") === "true" && !params.has("meta") && !params.has("roas");
+          if (legacyBillingLink || ["meta", "rcat", "roas"].every(key => params.get(key) === "true")) {
             content.querySelector("#roas")?.classList.remove("conditional-content");
           }
           // Content is fetched after the browser's initial fragment navigation.
