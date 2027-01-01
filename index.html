@@ -67,26 +67,12 @@
               content.querySelector(`#${service}`)?.classList.remove("conditional-content");
             }
           });
-          // Guardrail's app and Play listing use stable URLs without the meta flag.
-          // Its opt-in events differ from the generic install and open disclosure.
-          if (appName === "Guardrail") {
-            const meta = content.querySelector("#meta");
-            if (meta) {
-              meta.innerHTML = lang === "ko"
-                ? `<strong>Guardrail의 선택적 광고 효과 측정</strong>
-                   <p>Simple Sketch App Studio가 Google Play에 게시한 Guardrail의 Android 버전에서 광고 효과 측정을 선택할 수 있습니다. 만 16세 이상이고 거주 지역의 동의 요건을 충족하는 경우에만 선택해 주세요. 앱 사용 분석과 별개이며 동의하지 않아도 앱을 사용할 수 있습니다.</p>
-                   <p>해당 기기에서 동의한 경우에만 광고 효과를 측정하기 위해 앱 실행과 첫 수동 체크 사실을 Meta에 전송합니다. 첫 체크에는 실천하지 못했다고 직접 기록한 경우도 포함됩니다. 실천 결과, 목표나 약속 내용, 회고, 계정 정보, 결제 내역은 이 이벤트에 포함하지 않습니다.</p>
-                   <p>이벤트 시각, 앱 패키지명, 앱 설치 식별자도 전송합니다. Meta는 전송 과정에서 IP 주소, 기기 및 운영체제 정보를 처리할 수 있습니다. 이 기능은 Android 광고 ID를 요청하지 않습니다. Meta는 수신한 정보를 보유 정보와 연결하거나 거주 국가 밖에서 처리할 수 있습니다.</p>
-                   <p>프로필 설정에서 광고 효과 측정을 끄면 새 이벤트를 전송하지 않습니다. 동의 전 활동은 소급 전송하지 않으며 철회 전에 보낸 정보는 자동으로 삭제되지 않습니다. Meta의 정보 처리 및 보관에 관해서는 <a href="https://www.facebook.com/privacy/policy/">Meta 개인정보처리방침</a>을 확인하세요. 삭제를 요청하려면 <a href="#delete-account">계정 및 데이터 삭제 안내</a>에 따라 Guardrail 광고 측정 정보를 명시해 주세요.</p>
-                   <p>Guardrail 광고 측정 안내 추가일은 2026년 12월 30일입니다.</p>`
-                : `<strong>Optional ad measurement in Guardrail</strong>
-                   <p>Guardrail, published on Google Play by Simple Sketch App Studio, offers optional ad measurement on Android. Only opt in if you are at least 16 and meet the consent requirements where you live. This choice is separate from app analytics. You can use Guardrail without opting in.</p>
-                   <p>Only after you opt in on that device do we send app opens and the first manual check-in event to Meta to measure ad performance. Marking a promise as missed also counts as a check-in. These events exclude the outcome, written goals, promises, reflections, account details and purchase history.</p>
-                   <p>We also send the event time, app package name and an app installation identifier. Meta may process your IP address and device and operating system details during transmission. Guardrail does not request the Android advertising ID for this feature. Meta may match events to other information it holds or process data outside your country.</p>
-                   <p>Turn off ad measurement in your profile settings to stop future sharing. We do not send activity from before you opted in. Withdrawal does not automatically delete previously sent information. See <a href="https://www.facebook.com/privacy/policy/">Meta’s Privacy Policy</a> for its data use and retention practices. To request deletion, follow the <a href="#delete-account">account and data deletion instructions</a> and mention Guardrail ad measurement.</p>
-                   <p>Guardrail ad measurement notice added on December 30, 2026.</p>`;
-              meta.classList.remove("conditional-content");
-            }
+          // Older links predate the explicit measurement switches.
+          if (!params.has("meta") && params.get("gplay") === "true") {
+            content.querySelector("#meta")?.classList.remove("conditional-content");
+          }
+          if (["meta", "rcat", "roas"].every(key => params.get(key) === "true")) {
+            content.querySelector("#roas")?.classList.remove("conditional-content");
           }
           // Content is fetched after the browser's initial fragment navigation.
           if (window.location.hash === "#delete-account") {
